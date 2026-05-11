@@ -20,13 +20,13 @@ export function MarketDetailsCard({
 }: MarketDetailsCardProps) {
   // Debug log for prices array
   React.useEffect(() => {
-    // eslint-disable-next-line no-console
+     
     console.log('[MarketDetailsCard] prices:', prices);
   }, [prices]);
 
   // Debug log for trades and volume
   React.useEffect(() => {
-    // eslint-disable-next-line no-console
+     
     console.log('[MarketDetailsCard] trades:', market.total_trades, 'volume:', market.total_volume_smallest_unit);
   }, [market.total_trades, market.total_volume_smallest_unit]);
   return (

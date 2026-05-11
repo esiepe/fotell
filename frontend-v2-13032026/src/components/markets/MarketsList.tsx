@@ -16,11 +16,13 @@ interface MarketsListProps {
   status: string;
 }
 
-export function MarketsList({ markets, total, limit, offset, onPageChange, onFilterChange, status }: MarketsListProps) {
+export function MarketsList({ markets = [], total, limit, offset, onPageChange, onFilterChange, status }: MarketsListProps) {
   const pageCount = Math.ceil(total / limit);
   const currentPage = Math.floor(offset / limit) + 1;
 
   const router = useRouter();
+
+  const safeMarkets = Array.isArray(markets) ? markets : [];
 
   return (
     <div className="space-y-6">
@@ -37,11 +39,11 @@ export function MarketsList({ markets, total, limit, offset, onPageChange, onFil
           <option value="RESOLVED">Resolved</option>
         </select>
       </div>
-      {markets.length === 0 ? (
+      {safeMarkets.length === 0 ? (
         <div className="text-muted text-center py-12">No markets found.</div>
       ) : (
         <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {markets.map((market) => (
+          {safeMarkets.map((market) => (
             <li
               key={market.id}
               className="bg-surface border border-subtle rounded-lg p-6 shadow-lg hover:border-active hover:shadow-2 transition duration-150 cursor-pointer"

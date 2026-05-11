@@ -94,7 +94,11 @@ export function CreateMarketWizard({ onSuccess, onCancel }: CreateMarketWizardPr
   const handleSubmit = async () => {
     if (validateStep(currentStep)) {
       try {
-        const result = await createMarketMutation.mutateAsync(formData);
+        const apiPayload = {
+          ...formData,
+          closes_at: new Date(formData.closes_at).toISOString()
+        };
+        const result = await createMarketMutation.mutateAsync(apiPayload);
         onSuccess?.(result.id);
       } catch (error) {
         // Error is already handled by the mutation
