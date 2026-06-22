@@ -525,9 +525,11 @@ func (h *MarketHandler) OpenMarket(w http.ResponseWriter, r *http.Request) {
 
 	// ── Initialize AMM
 
-	// Convert liquidity param from cents to decimal
-	// liquidityParamDecimal := float64(market.LiquidityParam) / 100.0
-	liquidityParam := decimal.NewFromFloat(float64(market.LiquidityParam) / 100.0)
+	// Pass b as the raw stored value — no unit conversion needed.
+	// b must be in the same unit as share quantities and cost output.
+	// The KES↔cents conversion is handled at the trade layer (cost × 100).
+	// Dividing by 100 here was shrinking b 100×, causing large price swings.
+	liquidityParam := decimal.NewFromInt(market.LiquidityParam)
 
 	ammMarket, err := h.registry.CreateMarket(amm.CreateMarketParams{
 		ID:             marketID,
